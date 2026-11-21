@@ -1,5 +1,6 @@
 const Book = require("../models/book");
 
+// Get All Books
 const getBooks = async (req, res) => {
     try {
         const books = await Book.find();
@@ -13,9 +14,23 @@ const getBooks = async (req, res) => {
     }
 };
 
+// Create Book
 const createBooks = async (req, res) => {
     try {
-        const book = await Book.create(req.body);
+        const { title, author, aboutBook, aboutAuthor } = req.body;
+
+        if (!title || !title.trim() || !author || !author.trim()) {
+            return res.status(400).json({
+                message: "Book title and author are required"
+            });
+        }
+
+        const book = await Book.create({
+            title: title.trim(),
+            author: author.trim(),
+            aboutBook: aboutBook || "",
+            aboutAuthor: aboutAuthor || ""
+        });
 
         res.status(201).json(book);
     } catch (error) {
@@ -30,17 +45,22 @@ const createBooks = async (req, res) => {
 const updateBook = async (req, res) => {
     try {
         const { id } = req.params;
-        const { title } = req.body;
+        const { title, author, aboutBook, aboutAuthor } = req.body;
 
-        if (!title || !title.trim()) {
+        if (!title || !title.trim() || !author || !author.trim()) {
             return res.status(400).json({
-                message: "Book title is required"
+                message: "Book title and author are required"
             });
         }
 
         const book = await Book.findByIdAndUpdate(
             id,
-            { title: title.trim() },
+            {
+                title: title.trim(),
+                author: author.trim(),
+                aboutBook: aboutBook || "",
+                aboutAuthor: aboutAuthor || ""
+            },
             { new: true, runValidators: true }
         );
 
