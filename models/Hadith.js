@@ -35,6 +35,10 @@ const hadithSchema = new mongoose.Schema({
     english: {
         type: String,
     },
+
+    roman:{
+        type:String,
+    },
     
 
     explanation: {
@@ -45,15 +49,14 @@ const hadithSchema = new mongoose.Schema({
 
         english: {
             type: String
+        },
+        roman:{
+            type:String
         }
 
     },
 
     narrator: {
-
-        name: {
-            type: String
-        },
 
         urdu: {
             type: String
@@ -61,7 +64,7 @@ const hadithSchema = new mongoose.Schema({
 
         english: {
             type: String
-        }
+        },
 
     }
 

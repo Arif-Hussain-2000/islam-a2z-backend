@@ -50,6 +50,7 @@ const updateHadith = async (req, res) => {
       arabic,
       urdu,
       english,
+      roman,
       narrator,
       explanation,
     } = req.body;
@@ -64,6 +65,7 @@ const updateHadith = async (req, res) => {
         arabic,
         urdu,
         english,
+        roman,
         narrator,
         explanation,
       },

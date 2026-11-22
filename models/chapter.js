@@ -8,8 +8,18 @@ const chapterSchema = new mongoose.Schema({
   },
 
   title: {
-    type: String,
-    required: true
+    urdu:{
+      type:String,
+      required: true
+    },
+    english:{
+      type:String,
+      required: true
+    },
+    roman:{
+      type:String,
+      required: true
+    }
   },
 
   chapterNumber: {
