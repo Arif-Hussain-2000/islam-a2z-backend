@@ -1,6 +1,5 @@
 const express = require("express");
-const { protect } = require("../middleware/authMiddleware");
-
+const { protect, protectAdminOrUser } = require("../middleware/authMiddleware");
 const {
   getChapters,
   getChapterById,
@@ -14,7 +13,11 @@ router.get("/", getChapters);
 
 router.get("/:id", getChapterById);
 
-router.post("/", protect, createChapters);
+router.post("/", protectAdminOrUser, createChapters);
 router.put("/:id", protect, updateChapters);
-
+console.log("Middleware check:", {
+  protect: typeof protect,
+  protectAdminOrUser: typeof protectAdminOrUser,
+  createChapters: typeof createChapters
+});
 module.exports = router;

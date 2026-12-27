@@ -1,7 +1,6 @@
 const mongoose = require("mongoose");
 
 const hadithSchema = new mongoose.Schema({
-
     bookId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "Book",
@@ -18,58 +17,44 @@ const hadithSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
-    hadithTitle:{
-        type:String,
+
+    hadithTitle: {
+        type: String
     },
 
-    // Always visible
+    citation: {
+        type: String
+    },
+
     arabic: {
-        type: String,
+        type: String
     },
 
-    // User-selected language
     urdu: {
-        type: String,
+        type: String
     },
 
     english: {
-        type: String,
+        type: String
     },
 
-    roman:{
-        type:String,
+    roman: {
+        type: String
     },
-    
 
     explanation: {
-
-        urdu: {
-            type: String
-        },
-
-        english: {
-            type: String
-        },
-        roman:{
-            type:String
-        }
-
+        urdu: String,
+        english: String,
+        roman: String
     },
 
     narrator: {
-
-        urdu: {
-            type: String
-        },
-
-        english: {
-            type: String
-        },
-
+        urdu: String,
+        english: String
     }
-
 });
 
-const Hadith = mongoose.model("Hadith", hadithSchema);
+const Hadith = mongoose.models.Hadith ||
+    mongoose.model("Hadith", hadithSchema);
 
-module.exports = Hadith;
+module.exports = Hadith;    

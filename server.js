@@ -7,8 +7,9 @@ const bookRoutes = require("./routes/bookRoutes");
 const chapterRoutes = require("./routes/chapterRoutes");
 const hadithRoutes = require("./routes/hadithRoutes");
 const authRoutes = require("./routes/authRoutes");
+const userRoutes = require("./routes/userRoutes");
 const cors = require("cors");
-
+const submissionRoutes = require("./routes/submissionRoutes");
 app.use(express.json());
 app.use(cors());
 
@@ -26,6 +27,8 @@ app.use("/api/books", bookRoutes);
 app.use("/api/chapters", chapterRoutes);
 app.use("/api/hadiths", hadithRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/submissions", submissionRoutes);
 
 const PORT = process.env.PORT || 5000;
 
