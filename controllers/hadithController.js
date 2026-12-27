@@ -1,4 +1,4 @@
-const Hadith = require("../models/Hadith");
+const Hadith = require("../models/hadith");
 
 const getHadith = async (req, res) => {
   try {
