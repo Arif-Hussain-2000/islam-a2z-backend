@@ -1,5 +1,5 @@
 const Submission = require("../models/submission");
-const Hadith = require("../models/hadith");
+const Hadith = require("../models/Hadith");
 
 // User submits Hadith
 const submitHadith = async (req, res) => {

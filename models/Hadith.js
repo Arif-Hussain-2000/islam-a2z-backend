@@ -54,7 +54,7 @@ const hadithSchema = new mongoose.Schema({
     }
 });
 
-const hadith = mongoose.models.Hadith ||
+const Hadith = mongoose.models.Hadith ||
     mongoose.model("Hadith", hadithSchema);
 
-module.exports = hadith;    
+module.exports = Hadith;    
